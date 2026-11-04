@@ -1,63 +1,97 @@
 # Course Management
 
-Sistema de gerenciamento de cursos online (cursos > módulos > conteúdos) com usuários e relatórios SQL.
+Sistema de gerenciamento de cursos online (cursos > módulos > conteúdos), com usuários, relatórios SQL e telas em React.
 
-**Stack:** Node.js · TypeScript · Express · Knex (migrations/seeds) · PostgreSQL (Supabase) · React (Vite) · Swagger/OpenAPI · Postman · Docker
+**Stack:** Node.js · TypeScript · Express · Knex (migrations e seeds) · PostgreSQL · React (Vite) · Swagger/OpenAPI · Postman
 
-> Guia completo, passo a passo: **[PASSO_A_PASSO.md](PASSO_A_PASSO.md)**
+## Requisitos
 
-## Rodar rápido
+- Node.js 20 ou superior
+- Um banco PostgreSQL (local ou na nuvem, como o Supabase)
+
+## Como rodar
+
+**1. Instalar as dependências**
 
 ```bash
 npm install
-cp .env.example .env          # preencha DATABASE_URL
-npm run migrate               # cria as tabelas
-npm run seed                  # dados de exemplo
-npm run dev                   # API em http://localhost:3000
-# em outro terminal:
-cd frontend && npm install && npm run dev    # front em http://localhost:5173
+npm --prefix frontend install
+```
+
+**2. Configurar o banco**
+
+Copie `.env.example` para `.env` e preencha a `DATABASE_URL` com a conexão do seu PostgreSQL:
+
+```
+DATABASE_URL=postgresql://usuario:senha@host:5432/banco
+PORT=3000
+```
+
+Observação: a conexão usa SSL, exceto quando o host é `localhost`, `127.0.0.1` ou `db`.
+
+**3. Criar as tabelas e popular o banco**
+
+```bash
+npm run migrate
+npm run seed
+```
+
+**4. Iniciar a API e o front-end**
+
+Em um terminal:
+
+```bash
+npm run dev
+```
+
+Em outro terminal:
+
+```bash
+cd frontend
+npm run dev
 ```
 
 | O quê | URL |
 |---|---|
-| Front-end (dev) | http://localhost:5173 |
+| Front-end | http://localhost:5173 |
 | API | http://localhost:3000/api |
 | Swagger UI | http://localhost:3000/docs |
 | OpenAPI JSON | http://localhost:3000/docs.json |
-| Postman | importar `docs/postman_collection.json` |
 
-## Docker (API + front + Postgres local)
+## Postman
 
-```bash
-docker compose up --build
-docker compose exec api npm run seed
-# http://localhost:3000
-```
-
-## Produção (um único servidor serve API + front)
-
-```bash
-npm run build:all    # build do React (copiado p/ ./public) + build da API
-npm start
-```
+Importe o arquivo `docs/postman_collection.json` no Postman. A variável `baseUrl` já aponta para `http://localhost:3000`.
 
 ## Scripts
 
 | Script | O que faz |
 |---|---|
-| `npm run dev` | API com reload |
-| `npm run migrate` / `migrate:rollback` | aplica / desfaz migrations |
-| `npm run seed` | recria dados de exemplo (apaga os existentes) |
-| `npm run db:reset` | rollback + migrate + seed |
-| `npm run build:all` | front + API para produção |
-| `npm run postman` | regenera coleção Postman e `docs/openapi.json` |
+| `npm run dev` | Inicia a API com reload automático |
+| `npm run migrate` | Aplica as migrations |
+| `npm run migrate:rollback` | Desfaz todas as migrations |
+| `npm run seed` | Recria os dados de exemplo (apaga os existentes) |
+| `npm run db:reset` | Rollback + migrate + seed |
+| `npm run build:all` | Gera o build do front e da API para produção |
+| `npm start` | Inicia a versão compilada (API + front no mesmo servidor) |
+| `npm run postman` | Regenera a coleção Postman e o `docs/openapi.json` |
 
 ## Modelo de dados
 
-`docs/ERD.drawio` — tabelas `users`, `courses`, `modules`, `contents`, `content_views`.
-`courses` e `modules` têm `user_id` (quem cadastrou). `content_views` registra quem assistiu cada conteúdo.
+O DER está em `docs/ERD.drawio`. Tabelas: `users`, `courses`, `modules`, `contents` e `content_views`.
 
-## Rotas
+- `courses` e `modules` têm `user_id`, que identifica o usuário que cadastrou o registro.
+- `content_views` registra quais usuários assistiram a cada conteúdo.
+
+## Dados de exemplo (seed)
+
+- 5 usuários e 5 cursos
+- Curso 1: 5 módulos com 3 conteúdos cada
+- Curso 2: 3 módulos com 5 conteúdos cada
+- Curso 3: 2 módulos com 4 conteúdos cada
+- Cursos 4 e 5: 1 módulo com 2 conteúdos cada
+- Total: 12 módulos e 42 conteúdos
+
+## Rotas da API
 
 | Recurso | Rotas |
 |---|---|
@@ -65,12 +99,22 @@ npm start
 | Courses | `/api/courses` · `/api/courses/:id` · `GET /api/courses/:id/modules` |
 | Modules | `/api/modules` · `/api/modules/:id` · `GET /api/modules/:id/contents` |
 | Contents | `/api/contents` · `/api/contents/:id` · `POST /api/contents/:id/views` · `GET /api/contents/:id/viewers` |
-| Reports | `/api/reports/users-most-courses` · `course-most-contents` · `courses-summary` · `contents-with-course` · `content-viewers/:contentId` |
 
-Queries SQL dos relatórios: `docs/queries.sql`.
+## Relatórios
+
+As consultas SQL estão em `docs/queries.sql`. Também estão disponíveis como rotas e como telas na aba **Reports** do front-end.
+
+| Relatório | Rota |
+|---|---|
+| SQL 01: usuários com mais cursos | `GET /api/reports/users-most-courses` |
+| SQL 02: curso com mais conteúdos | `GET /api/reports/course-most-contents` |
+| SQL 03: cursos com total de módulos e conteúdos | `GET /api/reports/courses-summary` |
+| SQL 04: conteúdos com o nome do curso | `GET /api/reports/contents-with-course` |
+| SQL 05: usuários que assistiram ao conteúdo ID=2 | `GET /api/reports/content-viewers/2` |
 
 ## Decisões
 
-- Nomes de tabelas, colunas e código em inglês (requisito do teste).
-- "Quem assistiu a aula" → tabela `content_views` (N:N usuário × conteúdo, PK composta).
-- SQL 02 devolve **todos** os cursos empatados no maior total (no seed há empate 15 × 15).
+- Nomes de tabelas, colunas e código em inglês, conforme o requisito do teste.
+- "Quem assistiu a aula" foi resolvido com a tabela `content_views`, uma relação N:N entre usuários e conteúdos, com chave primária composta `(user_id, content_id)`.
+- O SQL 02 retorna todos os cursos empatados no maior total. No seed há empate entre os cursos 1 e 2 (15 conteúdos cada).
+- Excluir um usuário que possui cursos ou módulos é bloqueado pela chave estrangeira.
