@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="DER-CURSOS" name="ERD - Course Management">
+    <mxGraphModel dx="1554" dy="863" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="usuarios" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=14;" value="&lt;b&gt;USERS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;name&lt;br&gt;email (UNIQUE)&lt;br&gt;status&lt;br&gt;created_at&lt;br&gt;updated_at" vertex="1">
+          <mxGeometry height="220" width="250" x="70" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="cursos" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;" value="&lt;b&gt;COURSES&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;unique_code (UNIQUE)&lt;br&gt;title&lt;br&gt;description&lt;br&gt;created_at&lt;br&gt;updated_at&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; user_id" vertex="1">
+          <mxGeometry height="250" width="280" x="470" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="modulos" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;" value="&lt;b&gt;MODULES&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; course_id&lt;br&gt;title&lt;br&gt;description&lt;br&gt;created_at&lt;br&gt;updated_at&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; user_id" vertex="1">
+          <mxGeometry height="250" width="280" x="900" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="conteudos" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#f8cecc;strokeColor=#b85450;fontSize=14;" value="&lt;b&gt;CONTENTS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; id&lt;br&gt;&lt;b&gt;FK&lt;/b&gt; module_id&lt;br&gt;title&lt;br&gt;content&lt;br&gt;created_at&lt;br&gt;updated_at" vertex="1">
+          <mxGeometry height="220" width="250" x="1320" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_usuario_curso" edge="1" parent="1" source="usuarios" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="cursos" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_usuario_modulo" edge="1" parent="1" source="usuarios" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="modulos" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="350" y="570" />
+              <mxPoint x="1040" y="570" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_curso_modulo" edge="1" parent="1" source="cursos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="modulos" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_modulo_conteudo" edge="1" parent="1" source="modulos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="conteudos" value="1:N">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="content_views" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=8;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;" value="&lt;b&gt;CONTENT_VIEWS&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK/FK&lt;/b&gt; user_id&lt;br&gt;&lt;b&gt;PK/FK&lt;/b&gt; content_id&lt;br&gt;watched_at" vertex="1">
+          <mxGeometry height="130" width="250" x="700" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_view_user" edge="1" parent="1" source="usuarios" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="content_views" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="195" y="745" /></Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel_view_content" edge="1" parent="1" source="conteudos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=crowFoot;endFill=0;startArrow=ERone;startFill=0;strokeWidth=1.5;fontSize=13;labelBackgroundColor=#ffffff;" target="content_views" value="1:N">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points"><mxPoint x="1445" y="745" /></Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

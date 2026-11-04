@@ -1,0 +1,31 @@
+:root { --bg:#f5f6fa; --card:#fff; --text:#1f2430; --muted:#7a8194; --primary:#3b6cf6; --danger:#d64545; --border:#e2e5ee; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--text); }
+header { background:#161b2e; color:#fff; padding:12px 24px; display:flex; flex-wrap:wrap; gap:16px; align-items:center; }
+header h1 { font-size:18px; margin:0; }
+nav { display:flex; gap:4px; flex-wrap:wrap; }
+nav a { color:#c9d1ee; text-decoration:none; padding:6px 12px; border-radius:6px; }
+nav a.active, nav a:hover { background:#2a3354; color:#fff; }
+main { max-width:1100px; margin:24px auto; padding:0 16px; }
+h2 { margin:0 0 16px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; }
+.card h3 { margin-top:0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-bottom:12px; }
+label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--muted); }
+input, select, textarea { font:inherit; padding:8px; border:1px solid var(--border); border-radius:6px; background:#fff; color:var(--text); }
+textarea { min-height:70px; resize:vertical; }
+button { font:inherit; cursor:pointer; border:0; background:var(--primary); color:#fff; padding:8px 14px; border-radius:6px; }
+button.secondary { background:#e8ebf5; color:var(--text); }
+button.danger { background:var(--danger); }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.tabs { display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap; }
+.tablewrap { overflow-x:auto; background:var(--card); border:1px solid var(--border); border-radius:10px; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); vertical-align:top; }
+th { background:#fafbfe; color:var(--muted); font-weight:600; white-space:nowrap; }
+td.clip { max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+td.actions { white-space:nowrap; display:flex; gap:6px; }
+.muted { color:var(--muted); text-align:center; }
+.error { background:#fdeaea; color:var(--danger); padding:10px 14px; border-radius:8px; border:1px solid #f5c2c2; }
+.overlay { position:fixed; inset:0; background:rgba(0,0,0,.4); display:flex; align-items:center; justify-content:center; padding:16px; }
+.modal { background:#fff; border-radius:10px; padding:20px; width:min(640px,100%); max-height:90vh; overflow:auto; }
