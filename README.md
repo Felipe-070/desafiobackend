@@ -1,3 +1,6 @@
+Eu tentei professor kkk
+
+
 # Course Management
 
 Sistema de gerenciamento de cursos online (cursos > módulos > conteúdos), com usuários, relatórios SQL e telas em React.
